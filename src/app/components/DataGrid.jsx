@@ -5,6 +5,7 @@ import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown, faChevronUp } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "../lib/cn";
+import { faBookOpen } from "@fortawesome/free-solid-svg-icons";
 
 export default function DataGrid({ items, fields }) {
   const [expanded, setExpanded] = useState(() => new Set());
@@ -27,6 +28,7 @@ export default function DataGrid({ items, fields }) {
         const key = `${item.name ?? item.title}-${index}`;
         const isOpen = expanded.has(key);
         const isLong = item.description && item.description.length > 160;
+        const isAboveFold = index === 0;
 
         return (
           <article
@@ -41,6 +43,7 @@ export default function DataGrid({ items, fields }) {
                   fill
                   className="object-contain"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  loading={isAboveFold ? "eager" : "lazy"}
                 />
               </div>
             ) : (
@@ -49,6 +52,19 @@ export default function DataGrid({ items, fields }) {
             <h3 className="mt-5 text-2xl font-semibold">
               {item.name ?? item.title}
             </h3>
+            {item.name ? (
+              <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-white/5 bg-white/5 px-3 py-1 text-[0.65rem] uppercase tracking-[0.3em] text-slate-200">
+                <FontAwesomeIcon icon={faBookOpen} className="h-3 w-3 text-cyan-200" />
+                <a
+                  href={`https://en.wikipedia.org/wiki/${encodeURIComponent(item.name)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-slate-200 transition hover:text-cyan-100"
+                >
+                  Wiki
+                </a>
+              </div>
+            ) : null}
             {item.description ? (
               <div className="mt-3 text-sm text-slate-300">
               <div

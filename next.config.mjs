@@ -12,6 +12,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "lumiere-a.akamaihd.net",
       },
+      {
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+      },
     ],
   },
 };

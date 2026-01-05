@@ -16,7 +16,7 @@ export default function CategoryCard({ title, description, href, image }) {
             fill
             className="object-cover"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            priority
+            loading="lazy"
           />
         </div>
         <h3 className="text-xl font-semibold text-white">{title}</h3>
