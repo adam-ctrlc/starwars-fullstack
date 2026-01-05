@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown, faChevronUp } from "@fortawesome/free-solid-svg-icons";
@@ -33,10 +34,15 @@ export default function DataGrid({ items, fields }) {
             className="rounded-2xl border border-white/10 bg-white/5 p-6 text-slate-100 shadow-lg backdrop-blur"
           >
             {item.thumbnail ? (
-              <div
-                className="h-44 w-full rounded-2xl bg-contain bg-center bg-no-repeat shadow-inner"
-                style={{ backgroundImage: `url(${item.thumbnail})` }}
-              />
+              <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-slate-900/40 shadow-inner">
+                <Image
+                  src={item.thumbnail}
+                  alt={item.name ?? item.title ?? "Card image"}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+              </div>
             ) : (
               <div className="h-44 w-full rounded-2xl border border-white/10 bg-slate-900/60" />
             )}

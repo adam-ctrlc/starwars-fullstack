@@ -4,9 +4,13 @@ Star Wars databank UI built with Next.js. It proxies the Star Wars Databank API
 and renders character, organization, location, species, droid, creature, and
 vehicle entries with pagination.
 
-## Quick start
+![screenshot](./public/img.png)
+
+## Clone & run
 
 ```bash
+git clone https://github.com/adam-ctrlc/starwars-fullstack.git
+cd starwars-fullstack
 pnpm install
 pnpm dev
 ```
@@ -36,7 +40,7 @@ All proxy routes support `page` and `limit` (default `page=1`, `limit=20`).
 - `/api/v1/droids`
 - `/api/v1/creatures`
 
-Upstream base URL:
+Backend API Base URL:
 
 `https://starwars-databank-server.vercel.app/api/v1`
 
@@ -44,3 +48,7 @@ Upstream base URL:
 
 - Pagination UI is shared across lists.
 - Skeleton loaders show while routes stream.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
